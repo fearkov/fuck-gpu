@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▦</span><span>GPU VIEWER</span></div>
+      <div class="topbar-meta"><span class="live-dot"></span><span id="refresh-status">LIVE · 5s</span><button id="refresh" class="icon-button" title="Refresh now" aria-label="Refresh now">↻</button></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">SYSTEM OBSERVABILITY / LINUX</p><h1>Graphics at a glance.</h1><p class="lede">A quiet, local readout of the hardware doing the heavy lifting.</p></div>
+      <div class="host-badge"><span class="host-label">HOST</span><strong id="hostname">—</strong><small id="kernel">kernel —</small></div>
+    </section>
+
+    <section class="overview" aria-label="System overview">
+      <div class="metric"><span class="metric-label">ADAPTERS</span><strong id="card-count">—</strong><small>detected via DRM</small></div>
+      <div class="metric"><span class="metric-label">LOAD AVERAGE</span><strong id="load">—</strong><small>1 · 5 · 15 min</small></div>
+      <div class="metric metric-accent"><span class="metric-label">LAST SAMPLE</span><strong id="updated">—</strong><small id="source">reading /sys/class/drm</small></div>
+    </section>
+
+    <section class="gpu-section"><div class="section-heading"><h2>Detected hardware</h2><span id="device-state">scanning…</span></div><div id="gpu-list" class="gpu-list"></div></section>
+    <footer><span>LOCAL ONLY · NO TELEMETRY</span><span>DRM / SYSFS</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
