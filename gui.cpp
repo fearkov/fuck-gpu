@@ -11,6 +11,28 @@
 
 namespace fs = std::filesystem;
 
+const char* app_css = R"CSS(
+    window { background: #101613; }
+    .window-root { color: #e8eee8; }
+    .header { padding: 24px 32px; border-bottom: 1px solid #2a3730; }
+    .brand { color: #c4f26c; font-family: monospace; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    button { color: #101613; background: #c4f26c; border-radius: 4px; padding: 8px 16px; font-weight: 700; }
+    button:hover { background: #d8ff8c; }
+    .intro { padding: 54px 32px 38px; }
+    .eyebrow, .metric-title { color: #9abf63; font-family: monospace; font-size: 11px; letter-spacing: 1px; }
+    .headline { color: #f0f5ee; font-size: 38px; font-weight: 700; margin-top: 10px; }
+    .lede, .muted { color: #84968a; font-size: 13px; }
+    .metrics { margin: 0 32px 40px; border-top: 1px solid #2a3730; border-bottom: 1px solid #2a3730; }
+    .metric { min-width: 180px; padding: 18px 24px 20px 0; margin-right: 24px; }
+    .metric-value { color: #eef6eb; font-family: monospace; font-size: 22px; font-weight: 600; margin-top: 4px; }
+    .section { padding: 0 32px 32px; }
+    .section-title { color: #eaf2e8; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    .gpu-row { background: #18211c; border: 1px solid #2a3730; border-radius: 5px; padding: 20px; }
+    .gpu-row:hover { border-color: #69834e; }
+    .gpu-name { color: #f0f5ee; font-size: 16px; font-weight: 600; }
+    .gpu-data { color: #c4f26c; font-family: monospace; font-size: 12px; line-height: 1.5; min-width: 112px; }
+)CSS";
+
 struct Card {
     std::string name, model, vendor, driver, status, memory_total, memory_used;
 };
@@ -148,6 +170,11 @@ gboolean timed_refresh(gpointer data) {
 }
 
 void activate(GtkApplication* application, gpointer) {
+    GtkCssProvider* css = gtk_css_provider_new();
+    gtk_css_provider_load_from_string(css, app_css);
+    gtk_style_context_add_provider_for_display(gdk_display_get_default(), GTK_STYLE_PROVIDER(css), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_object_unref(css);
+
     GtkWidget* window = gtk_application_window_new(application);
     gtk_window_set_title(GTK_WINDOW(window), "GPU Viewer");
     gtk_window_set_default_size(GTK_WINDOW(window), 900, 590);
@@ -185,7 +212,11 @@ void activate(GtkApplication* application, gpointer) {
     gtk_widget_add_css_class(section, "section");
     gtk_box_append(GTK_BOX(section), label("Detected hardware", "section-title"));
     GtkWidget* cards = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
-    gtk_box_append(GTK_BOX(section), cards);
+    GtkWidget* scroll = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_widget_set_vexpand(scroll, TRUE);
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), cards);
+    gtk_box_append(GTK_BOX(section), scroll);
     gtk_box_append(GTK_BOX(outer), section);
     g_object_set_data(G_OBJECT(window), "cards", cards);
     g_object_set_data(G_OBJECT(window), "count", count);
