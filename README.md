@@ -1,6 +1,6 @@
 # GPU Viewer
 
-A lightweight, local Linux GPU information viewer written in C++ with a native GTK4 desktop GUI.
+A lightweight Linux GPU information viewer written in C++ with a native GTK4 desktop GUI.
 
 ## Run
 
